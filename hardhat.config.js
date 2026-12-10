@@ -14,6 +14,9 @@ const hardhatNet = {
     97: { hardforkHistory: { cancun: 0 } },
     204: { hardforkHistory: { cancun: 0 } },
     5611: { hardforkHistory: { cancun: 0 } },
+    // Avalanche C-Chain (메인넷 43114 · Fuji 43113) — Etna(2024-12) 이후 Cancun 호환. 포크 리허설용.
+    43113: { hardforkHistory: { cancun: 0 } },
+    43114: { hardforkHistory: { cancun: 0 } },
   },
 };
 if (process.env.FORK_URL) {
@@ -50,7 +53,14 @@ module.exports = {
       accounts,
     },
 
-    // ⚠️ 메인넷(opBNB 204 · BSC 56)은 이 파일에 두지 않는다.
+    // Avalanche Fuji 테스트넷 (C-Chain) — 아발란체 이전 검토용 리허설 (2026-12)
+    avalancheFuji: {
+      url: process.env.FUJI_RPC || "https://api.avax-test.network/ext/bc/C/rpc",
+      chainId: 43113,
+      accounts,
+    },
+
+    // ⚠️ 메인넷(opBNB 204 · BSC 56 · Avalanche 43114)은 이 파일에 두지 않는다.
     //    메인넷 배포는 별도 설정 파일(hardhat.mainnet.config.js)을 --config 로 명시할 때만 가능하게 해서
     //    평소 명령이 실수로 메인넷을 고르지 못하게 한다.
   },

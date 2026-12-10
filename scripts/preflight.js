@@ -29,7 +29,7 @@ async function main() {
   const expected = hre.network.config.chainId;
   if (expected && expected !== chainId) fails.push(`chainId 불일치: RPC=${chainId}, config=${expected}`);
   else ok(`chainId ${chainId}`);
-  if ([56, 204].includes(chainId)) {
+  if ([56, 204, 43114].includes(chainId)) {
     fails.push("메인넷 chainId 감지 — 이 설정 파일로는 메인넷에 배포하지 않는다 (hardhat.mainnet.config.js 사용)");
   }
 
