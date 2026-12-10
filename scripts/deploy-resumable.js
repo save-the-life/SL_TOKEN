@@ -9,19 +9,25 @@
  *   - direct 버킷은 1 SL dust 전송 → 잔고 확인 → 나머지 전송 (주소 오류를 본 전송 전에 잡는다).
  *   - 각 전송 전에 온체인 상태로 "이미 처리됨"을 재확인 (기록 저장 직전에 죽었어도 중복 전송 없음).
  *   - FAIL_AFTER_STEP=N : N개 단계 완료 후 강제 종료 (재개 테스트용).
+ *   - 첫 트랜잭션 전에 guards.js 검사: 메인넷은 hardhat.mainnet.config.js 로만, direct 버킷 지갑 중복 거부,
+ *     엄격 모드(메인넷 또는 MAINNET_STRICT=1)에서는 빈 지갑·EOA 지갑·TGE_TIMESTAMP/VESTING_OWNER 미지정 거부.
  *
- * 환경변수: TGE_TIMESTAMP, VESTING_OWNER (deploy.js 와 동일), FAIL_AFTER_STEP (테스트)
+ * 환경변수: TGE_TIMESTAMP, VESTING_OWNER (deploy.js 와 동일), MAINNET_STRICT (엄격 모드 리허설), FAIL_AFTER_STEP (테스트)
  */
 const hre = require("hardhat");
 const { ethers } = hre;
 const cfg = require("../config/allocations");
 const L = require("./tge/lib");
+const G = require("./guards");
 
 const MONTH = L.MONTH;
 const DUST = 10n ** 18n; // 1 SL
 
 async function main() {
   const [deployer] = await ethers.getSigners();
+  if (!deployer) throw new Error("서명자가 없습니다 — 테스트넷은 .env 의 PRIVATE_KEY, 메인넷은 LEDGER_ADDRESS 를 확인하세요");
+  // 첫 트랜잭션 전에 막아야 할 조건 검사 (메인넷 설정 · direct 지갑 중복 · 엄격 모드)
+  await G.assertDeployAllowed({ ethers, cfg, deployerAddress: deployer.address });
   const pf = L.files.progress();
   const progress = L.loadJson(pf, { network: hre.network.name, deployer: deployer.address, steps: {} });
   if (progress.deployer && progress.deployer.toLowerCase() !== deployer.address.toLowerCase()) {
@@ -90,6 +96,10 @@ async function main() {
     save();
   }
   const tge = BigInt(progress.tge);
+  // 재실행 때 다른 TGE_TIMESTAMP 를 주면 조용히 무시하지 않고 멈춘다 (이미 만든 스케줄은 고정된 값을 쓴다)
+  if (process.env.TGE_TIMESTAMP && BigInt(process.env.TGE_TIMESTAMP) !== tge) {
+    throw new Error(`TGE_TIMESTAMP(${process.env.TGE_TIMESTAMP}) 가 progress 에 고정된 값(${tge})과 다릅니다`);
+  }
   console.log("TGE 시각(unix):", tge.toString(), `(${progress.tgeSource})`, new Date(Number(tge) * 1000).toISOString());
 
   // 5) 분배

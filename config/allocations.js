@@ -21,7 +21,7 @@
  *  - Participant Program(Ambassador): TGE 물량 없음. 6개월 락 후 36개월 선형(온체인 상한 월 ≈2.78M)으로 관리 지갑에 해제되며, (2026-09-15 회의·09-20 반영)
  *    앰버서더별 활동 기반 세부 분배는 재단이 오프체인으로 관리.
  *  - Liquidity Pool: TGE에 전량 전송 후, DEX 유동성 공급으로 받는 LP 토큰은 24개월 락 (별도 락커).
- *  - Treasury(TGE 3% + 클리프 6 + 선형 24) / Ecosystem Reserve(클리프 12 + 선형 36): 락 후 선형 해제.
+ *  - Treasury(TGE 0% + 클리프 6 + 선형 60) / Ecosystem Reserve(클리프 12 + 선형 36): 락 후 선형 해제.
  *    실제 사용은 재단 governance vote로 결정·공지(오프체인).
  */
 // 2026-09-10 회의 확정 (09-12 반영): Participant 12%/0/36, Treasury 0%/6/60, Marketing 20%/0/24, Ecosystem 0/12/36,

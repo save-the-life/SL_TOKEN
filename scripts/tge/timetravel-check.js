@@ -3,7 +3,7 @@
  *
  *   npx hardhat run scripts/tge/timetravel-check.js --network localhost
  *
- *   TGE+1일   : Marketing(TGE 20%)·Treasury(TGE 3%) releasable > 0, 나머지 0. Marketing release() 실행 → 잔고 증가.
+ *   TGE+1일   : TGE 비율이 있는 버킷(현재 설정에서는 Marketing 20%)만 releasable > 0, 나머지 0. Marketing release() 실행 → 잔고 증가.
  *   +6개월    : Treasury 클리프 종료. 예약된 타임락 작업(있으면) 실행 가능 → execute.
  *   +12/13/18/24개월 : 클리프 경계 확인. 24개월에 LP 락 해제 가능(isOperationReady) 확인.
  *

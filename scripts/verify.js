@@ -110,7 +110,7 @@ async function main() {
 
   console.log(
     "\n해석: Team은 12개월까지 0%, 13개월부터 오르기 시작해 48개월(12+36)에 100%.\n" +
-      "      TGE 비율이 있는 버킷(노드세일·Marketing 등)은 TGE 열에서 이미 일부 해제됨."
+      "      TGE 비율이 있는 버킷(현재 설정에서는 Marketing 20%)은 TGE 열에서 이미 일부 해제됨."
   );
 }
 

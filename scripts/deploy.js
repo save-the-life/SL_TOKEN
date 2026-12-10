@@ -1,6 +1,7 @@
 const hre = require("hardhat");
 const { ethers } = hre;
 const cfg = require("../config/allocations");
+const G = require("./guards");
 
 const MONTH = 30n * 24n * 60n * 60n; // 1개월 = 30일 (초)
 
@@ -8,6 +9,12 @@ async function main() {
   const [deployer] = await ethers.getSigners();
   console.log("배포자:", deployer.address);
   console.log("네트워크:", hre.network.name);
+
+  // 이 스크립트는 체크포인트·사전 검사가 없는 최초 버전이다. 메인넷과 엄격 모드 리허설은 deploy-resumable.js 만 쓴다.
+  const chainId = Number((await ethers.provider.getNetwork()).chainId);
+  if (G.strictMode(chainId)) {
+    throw new Error("메인넷(또는 MAINNET_STRICT=1)에서는 scripts/deploy.js 를 쓰지 않습니다 — scripts/deploy-resumable.js 를 사용하세요");
+  }
 
   const DECIMALS = 18n;
   const toWei = (whole) => BigInt(whole) * 10n ** DECIMALS;

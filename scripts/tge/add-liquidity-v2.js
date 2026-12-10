@@ -8,6 +8,8 @@
  *     ALIGN=1 이면 constant-product 계산으로 스왑해 가격을 목표에 맞춘 뒤(최대 3회) 진행.
  *   - 승인은 정확한 수량만, 끝나면 잔여 승인 0 으로 revoke.
  *   - amountMin = 수량 × (1 − SLIPPAGE_BPS/10000), 기본 2%.
+ *   - 가격 정렬 스왑도 직전 견적(getAmountsOut) × (1 − SLIPPAGE_BPS/10000) 을 최소 수령량으로 건다.
+ *     견적과 체결 사이에 누가 끼어들어 가격을 움직이면 스왑이 revert 되고 스크립트가 멈춘다(손실 없이 재시도).
  *
  * 결과는 deployments/<network>.dex.json 에 pair / tx / LP 잔고로 기록된다.
  */
@@ -15,8 +17,13 @@ const hre = require("hardhat");
 const { ethers } = hre;
 const L = require("./lib");
 
-async function alignPrice(dex, tokenAddr, signer, targetPrice, usdtDec) {
+async function alignPrice(dex, tokenAddr, signer, targetPrice, usdtDec, slipBps) {
   const router = new ethers.Contract(dex.router, L.ROUTER_ABI, signer);
+  // 최소 수령량: 직전 견적에서 슬리피지 한도만큼만 허용 (0 으로 두면 끼어들기 매매에 무방비)
+  const minOut = async (amountIn, route) => {
+    const q = await router.getAmountsOut(amountIn, route);
+    return (q[q.length - 1] * (10000n - slipBps)) / 10000n;
+  };
   const TS = BigInt(Math.round(targetPrice * 1e18)); // target × 1e18
   const D = 10n ** BigInt(usdtDec);
   for (let i = 0; i < 3; i++) {
@@ -32,7 +39,8 @@ async function alignPrice(dex, tokenAddr, signer, targetPrice, usdtDec) {
       const x = rUt - info.rUSDT;
       if (x <= 0n) break;
       await L.approveExact(dex.usdt, dex.router, x, signer);
-      await (await router.swapExactTokensForTokens(x, 0, [dex.usdt, tokenAddr], signer.address, await L.deadline())).wait();
+      const route = [dex.usdt, tokenAddr];
+      await (await router.swapExactTokensForTokens(x, await minOut(x, route), route, signer.address, await L.deadline())).wait();
       console.log(`   → ${L.fmt(x, usdtDec)} USDT 로 SL 매수`);
     } else {
       // SL 매도: rS' = sqrt(k / P_raw)
@@ -40,7 +48,8 @@ async function alignPrice(dex, tokenAddr, signer, targetPrice, usdtDec) {
       const y = rSt - info.rSL;
       if (y <= 0n) break;
       await L.approveExact(tokenAddr, dex.router, y, signer);
-      await (await router.swapExactTokensForTokens(y, 0, [tokenAddr, dex.usdt], signer.address, await L.deadline())).wait();
+      const route = [tokenAddr, dex.usdt];
+      await (await router.swapExactTokensForTokens(y, await minOut(y, route), route, signer.address, await L.deadline())).wait();
       console.log(`   → ${L.fmt(y)} SL 매도`);
     }
   }
@@ -90,7 +99,7 @@ async function main() {
         return;
       }
       console.log("\n🔧 ALIGN=1 — 가격 정렬 스왑 시작");
-      await alignPrice(dex, tokenAddr, signer, target, usdtDec);
+      await alignPrice(dex, tokenAddr, signer, target, usdtDec, slipBps);
       info = await L.pairInfo(dex, tokenAddr, signer);
       const cur2 = L.priceOf(info.rSL, info.rUSDT, usdtDec);
       const dev2 = Math.abs(cur2 / target - 1) * 100;

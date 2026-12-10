@@ -47,8 +47,11 @@ hardhat.config.js  # opBNB 테스트넷(chainId 5611) 설정
 * Network Access Credit Pool(WCS 전환)과 Participant Program은 지금은 관리 지갑에 배정만 하며,
   전환·활동 기반 분배 로직은 오프체인 또는 별도 컨트랙트로 처리합니다.
 * Liquidity Pool은 TGE에 전량 전송 후, DEX 유동성 공급으로 받는 LP 토큰을 24개월 락합니다(타임락 예약 전송).
+  ⚠️ 리허설의 타임락 예약 전송 방식은 24개월을 온체인에서 강제하지 못합니다. 타임락 proposer(멀티시그)가 48시간 지연의
+  새 전송을 예약하면 그 뒤 LP 를 옮길 수 있습니다(2026-12-10 로컬 재현). 메인넷에서 쓸 락 방식은 미확정이며,
+  이 방식을 유지하는 동안은 `scripts/tge/monitor.js` 의 타임락 감시 알림을 반드시 켜 둡니다.
 * 상장일 즉시 해제 합계 = LP 160M + Marketing 20M + Presale 20M = 200,000,000 (10.0%), 매도가능 40,000,000 (2.0%). Participant Program 은 TGE 물량 없이 6개월 락(2026-09-15 회의, 09-20 반영). (2026-09-10 회의 확정, 09-12 반영 — 이 표와 config/allocations.js 가 단일 진실, 백서 v2.2 로 공시 예정)
-* Treasury / Ecosystem Reserve는 1년 락 후 선형 해제이며, 실제 사용은 재단 governance vote로 결정·공지합니다.
+* Treasury 는 6개월 락 후 60개월 선형, Ecosystem Reserve 는 12개월 락 후 36개월 선형 해제이며, 실제 사용은 재단 governance vote로 결정·공지합니다.
 
 ## 3. 설치
 
@@ -103,6 +106,28 @@ npx hardhat run scripts/deploy.js --network opbnbTestnet
 ```bash
 TGE_TIMESTAMP=1793577600 VESTING_OWNER=0xTimelockMultisig \
   npx hardhat run scripts/deploy.js --network opbnbTestnet
+```
+
+### 배포 전 안전 검사 (`scripts/guards.js`)
+
+`scripts/preflight.js` 와 `scripts/deploy-resumable.js` 는 첫 트랜잭션 전에 아래를 검사하고, 해당하면 배포를 시작하지 않습니다.
+
+- **direct 버킷 지갑 중복** — `PRESALE`·`LIQUIDITY` 처럼 direct 버킷 둘 이상이 같은 지갑을 쓰면 거부합니다.
+  (재개 로직이 "지갑 잔고 ≥ 버킷 수량이면 이미 보냄"으로 판단해, 같은 지갑이면 뒤 버킷이 덜 전송됩니다.)
+- **엄격 모드** — 메인넷 체인이거나 `MAINNET_STRICT=1` 이면 다음을 전부 실패로 처리합니다:
+  빈 지갑 / EOA 지갑(컨트랙트 지갑 필수) / `TGE_TIMESTAMP` 미지정 / `VESTING_OWNER` 미지정.
+  테스트넷에서 `MAINNET_STRICT=1` 로 돌리면 메인넷과 같은 조건으로 리허설할 수 있습니다.
+- **메인넷 체인** — `hardhat.config.js` 로는 항상 거부합니다. 메인넷은 `--config hardhat.mainnet.config.js` 로만 실행합니다.
+  이 설정은 개인키를 받지 않고 하드웨어 지갑(`LEDGER_ADDRESS` + `@nomicfoundation/hardhat-ledger`)으로만 서명합니다.
+- **타임락 배포**(`scripts/deploy-timelock.js`) — 엄격 모드에서는 `TIMELOCK_PROPOSERS` 미지정(기본값 = 배포자 단독),
+  배포자·EOA 가 proposer/executor 인 구성, 48시간 미만 지연을 거부합니다.
+- 재실행 때 `TGE_TIMESTAMP` 가 처음 고정된 값과 다르면 멈춥니다.
+- `scripts/deploy.js`(체크포인트 없는 최초 버전)는 메인넷·엄격 모드에서 실행되지 않습니다.
+
+```bash
+# 테스트넷에서 메인넷 조건으로 리허설
+MAINNET_STRICT=1 TGE_TIMESTAMP=<unix초> VESTING_OWNER=0x<타임락> \
+  npx hardhat run scripts/preflight.js --network avalancheFuji
 ```
 
 ## 7. (선택) 컨트랙트 검증
