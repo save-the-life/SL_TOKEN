@@ -1,0 +1,18 @@
+{
+  "ops": [
+    {
+      "opId": "0xeb726bc9f09b401d8da5068c52a76fa5866bd9a2c9f0c17349ab90ad7c4d2f5f",
+      "kind": "updateBeneficiary",
+      "bucket": "ADVISORS",
+      "oldBeneficiary": "0x56F916a640AF93CbD593a19BF6766DC8c6cbc474",
+      "newBeneficiary": "0x04513AC6918b142abDBC2C407AaA8Cf2aeF9B7AC",
+      "target": "0x0455ab199c9A18de8509dBe5EDBaC39d60c8357a",
+      "data": "0xd44f6738f73e558a48b749a726a4c38b5241d34c97c31aea6c9020479401d566f90de5c500000000000000000000000004513ac6918b142abdbc2c407aaa8cf2aef9b7ac",
+      "salt": "0xa606b51303e8eb85e5eecd2b3243f1d4dfa37873f0fd3acc0ffa62139e715877",
+      "ready": "1797141538",
+      "readyIso": "2026-12-13T05:58:58.000Z",
+      "scheduledTx": "0xa6452e70ca5f5032e16f80dc2a32a730f1817a30a128830e83e9de2693438ea5",
+      "executed": false
+    }
+  ]
+}
