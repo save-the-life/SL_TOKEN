@@ -1,0 +1,11 @@
+{
+  "timelock": "0x37FEF8e5eFC88d82DC896445eADb35df2445A9ED",
+  "minDelay": "172800",
+  "proposers": [
+    "0x56F916a640AF93CbD593a19BF6766DC8c6cbc474"
+  ],
+  "executors": [
+    "0x56F916a640AF93CbD593a19BF6766DC8c6cbc474"
+  ],
+  "deployedAt": "2026-12-11T01:54:43.746Z"
+}

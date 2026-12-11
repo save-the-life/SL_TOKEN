@@ -1,0 +1,75 @@
+{
+  "usdt": "0xBb18ABAc4f55FF4A1FA44CAdFbB28e8131E2a35D",
+  "usdtSource": "MockUSDT",
+  "usdtMintedAt": "2026-12-11T01:57:37.489Z",
+  "router": "0xd7f655E3376cE2D7A2b08fF01Eb3B1023191A901",
+  "factory": "0xF5c7d9733e5f53abCC1695820c4818C59B457C2C",
+  "token": "0x992D42E128D4bA2b20ED5cfd27914b91A9727697",
+  "pair": "0x2416e0bf3cC29fd0Df159AD012bb486855b1bE6d",
+  "addLiquidityTx": "0x70496d0617c30a408dbe9f6faa9e96c3d8c88f0edeaf02559111c41d5c09569b",
+  "addLiquidityBlock": 62443492,
+  "lpRecipient": "0x56F916a640AF93CbD593a19BF6766DC8c6cbc474",
+  "lpBalance": "99999999999999999999000",
+  "initialPrice": 0.009999999999999998,
+  "tradeSim": {
+    "at": "2026-12-11T01:59:44.285Z",
+    "startPrice": 0.009999999999999998,
+    "depthUpUsdt": "99654421099957977088",
+    "depthDownSl": "9965442109995806445871",
+    "rows": [
+      {
+        "fraction": 0.001,
+        "usdtIn": "10000000000000000000",
+        "slOut": "996006981039903216493",
+        "execPrice": 0.010040090270812438,
+        "impactPct": 0.40090270812440654,
+        "priceAfterRoundTrip": 0.010000059850508057
+      },
+      {
+        "fraction": 0.005,
+        "usdtIn": "50000299252540281687",
+        "slOut": "4960273038901078125529",
+        "execPrice": 0.010080150600664832,
+        "impactPct": 0.8009027081243403,
+        "priceAfterRoundTrip": 0.010000357920877728
+      },
+      {
+        "fraction": 0.01,
+        "usdtIn": "100003579208777278720",
+        "slOut": "9871580343970612988411",
+        "execPrice": 0.010130452847892558,
+        "impactPct": 1.3009027081243962,
+        "priceAfterRoundTrip": 0.010000951145613503
+      },
+      {
+        "fraction": 0.02,
+        "usdtIn": "200019022912270076353",
+        "slOut": "19550169617820656117018",
+        "execPrice": 0.010231063301361122,
+        "impactPct": 2.300902708124397,
+        "priceAfterRoundTrip": 0.010002126101250222
+      },
+      {
+        "fraction": 0.05,
+        "usdtIn": "500106305062511063505",
+        "slOut": "47482973758155927037114",
+        "execPrice": 0.01053232907462141,
+        "impactPct": 5.300902708124378,
+        "priceAfterRoundTrip": 0.010004980379224123
+      }
+    ]
+  },
+  "lock": {
+    "timelock": "0x37FEF8e5eFC88d82DC896445eADb35df2445A9ED",
+    "opId": "0xc168db1047fe219d9cd387e84003cffa0bc18f7db91a4c218a8de2544f2e0ab2",
+    "target": "0x2416e0bf3cC29fd0Df159AD012bb486855b1bE6d",
+    "data": "0xa9059cbb00000000000000000000000056f916a640af93cbd593a19bf6766dc8c6cbc47400000000000000000000000000000000000000000000152d02c7e14af67ffc18",
+    "salt": "0x22571584559b43f1ee1aae4af1097c01d58b5d9f2b27cb5e0f8c075c5d8cfd1c",
+    "amount": "99999999999999999999000",
+    "recipient": "0x56F916a640AF93CbD593a19BF6766DC8c6cbc474",
+    "ready": "1860026396",
+    "readyIso": "2028-12-10T01:59:56.000Z",
+    "txTransfer": "0x65511c2db7a387f7a5e77949bb52d6701c0ccf3f9a1973274d12e3cff972e9fe",
+    "txSchedule": "0x372d5fca89761baa8ecc84666cdbec221b7fb4c874eab7d5e24f37c145d027e2"
+  }
+}
