@@ -12,7 +12,8 @@
       "ready": "1797141538",
       "readyIso": "2026-12-13T05:58:58.000Z",
       "scheduledTx": "0xa6452e70ca5f5032e16f80dc2a32a730f1817a30a128830e83e9de2693438ea5",
-      "executed": false
+      "executed": true,
+      "executedTx": "0x7fc85d809985df9b04c8b853ddef0e3303a036ea25bae8930807c5ded586a5d3"
     }
   ]
 }
