@@ -13,7 +13,8 @@
       "readyIso": "2026-12-18T11:26:10.000Z",
       "scheduledTx": "0x7b088e81c5157d9d0728afa976978ff35d03c1ecbc9d169060c72c6ab4a96e7a",
       "via": "Safe 0x61FCF5d566cD88467a0986C783A4Fc721d0dEe4E (3-of-5)",
-      "executed": false
+      "executed": true,
+      "executedTx": "0xe7257b9538bc191fc7ceaf56989df7b0b5072ff7155b6ecda9c97568c6fc1416"
     }
   ]
 }
